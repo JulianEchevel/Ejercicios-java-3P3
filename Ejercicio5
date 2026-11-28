@@ -1,0 +1,34 @@
+/**
+ * Parte I - Ejercicio 5: Modificación del arreglo
+ * Autor: Julián Eliceo Echevel Avila
+ */
+import java.util.Scanner;
+
+public class Arreglo_Ejercicio5 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] numeros = new int[12];
+        int numero;
+
+        for (int i = 0; i < numeros.length; i++) {
+            do {
+                System.out.print("Ingrese un número positivo para la posición " + i + ": ");
+                numero = sc.nextInt();
+                if (numero <= 0) {
+                    System.out.println("Debe ser un número positivo. Intente de nuevo.");
+                }
+            } while (numero <= 0);
+
+            // Se suma el índice de la posición al número ingresado
+            numeros[i] = numero + i;
+        }
+
+        System.out.println("\n--- Arreglo final ---");
+        for (int i = 0; i < numeros.length; i++) {
+            System.out.println("Posición " + i + ": " + numeros[i]);
+        }
+
+        sc.close();
+    }
+}
