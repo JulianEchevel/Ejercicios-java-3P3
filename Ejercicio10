@@ -1,0 +1,33 @@
+/**
+ * Parte II - Ejercicio 10: Matriz modificada
+ * Autor: Julián Eliceo Echevel Avila
+ */
+import java.util.Scanner;
+
+public class Matriz_Ejercicio10 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[][] matriz = new int[3][5];
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 5; j++) {
+                System.out.print("Ingrese el valor para Fila " + i + " y Columna " + j + ": ");
+                int valor = sc.nextInt();
+
+                // Ejemplo: 12 en Fila 2, Columna 4 -> 12 + (2 * 4) = 20
+                matriz[i][j] = valor + (i * j);
+            }
+        }
+
+        System.out.println("\n--- Matriz resultante ---");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 5; j++) {
+                System.out.print(matriz[i][j] + "\t");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
